@@ -73,6 +73,7 @@ footer p,footer.site-footer p{color:#cfe0ff}
   .hero{padding:26px 0 12px}
   .hero h1{font-size:1.65rem}
   .company-cards{grid-template-columns:1fr}
+  .steps{flex-direction:column}
   .tool-box{padding:20px}
   input,select,button,.btn{min-height:48px}
   table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:.88rem}
@@ -96,7 +97,28 @@ body{top:0!important}
 .company-btn.selected{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--blue-dark)}
 .company-btn.selected::after{content:"✓ Selected";display:block;font-size:.85rem;font-weight:800;margin-top:6px}
 #checkerMsg{font-weight:700;min-height:1.5em;margin:10px 0 0}
-.quick-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+/* Steps 1-2-3 above the checker */
+.steps{display:flex;gap:10px;list-style:none;padding:0;margin:0 0 16px}
+.steps li{flex:1;background:#eaf1ff;border-radius:10px;padding:10px 12px;font-size:.92rem;font-weight:700;color:var(--blue-dark)}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:.85rem;margin-right:6px;flex:none}
+/* Remember my number */
+.remember{display:flex;align-items:center;font-weight:600;margin:12px 0 0;cursor:pointer}
+.remember input{width:auto;min-height:0;margin:0 8px 0 0;accent-color:var(--blue)}
+.forget-btn{background:none;border:none;box-shadow:none;color:var(--blue);padding:0;margin:0 0 0 6px;font-size:.9rem;font-weight:600;text-decoration:underline;cursor:pointer;min-height:0}
+/* Sample bill */
+.sample-bill{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:560px;box-shadow:0 8px 24px rgba(18,58,143,.08)}
+.sample-bill-head{display:flex;justify-content:space-between;gap:10px;background:var(--blue-dark);color:#fff;padding:12px 16px;font-weight:800;font-size:.95rem}
+.sample-bill-row{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.sample-bill-row:last-child{border-bottom:none}
+.sample-bill-row span{color:var(--muted)}
+.sample-bill-row.highlight{background:#fff8d6;border-left:5px solid #f0b429}
+.sample-bill-row.highlight em{font-style:normal;font-weight:800;color:#8a6d00;font-size:.85rem}
+/* City search */
+.city-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.city-link{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.95rem;color:var(--blue-dark)}
+.city-link:hover{background:#eaf1ff;text-decoration:none}
+#citySearch{max-width:560px}
+.quick-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:26px 0}
 .quick-card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(18,58,143,.08);color:var(--ink)}
 .quick-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(18,58,143,.14);text-decoration:none}
 .quick-card h3{margin-top:0}

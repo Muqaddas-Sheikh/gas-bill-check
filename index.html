@@ -11,10 +11,12 @@
 <header class="site-header"><div class="wrap"><a class="logo" href="index.html">Gas<span>Bill</span>Check</a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776;</button><nav class="nav" id="main-nav"><a href="index.html">Home</a><a href="calculator.html">Calculator</a><a href="sngpl-bill.html">SNGPL Bill</a><a href="ssgc-bill.html">SSGC Bill</a><a href="guides.html">Guides</a></nav></div></header>
 <div class="lang-bar"><div class="wrap"><span class="lang-label">Read in Urdu / اردو میں پڑھیں:</span><div id="google_translate_element"></div></div></div>
 <div class="hero"><div class="wrap"><h1>Gas Bill Check Online</h1><p>Check gas bill online in Pakistan — your sui gas online check bill starts here: pick your SNGPL or SSGC company below, enter your bill number, and open the official portal.</p><div class="company-buttons"><button type="button" class="company-btn sngpl selected" data-company="sngpl">SNGPL<span>Punjab, KPK, Islamabad &amp; AJK — 11 digits</span></button><button type="button" class="company-btn ssgc" data-company="ssgc">SSGC<span>Sindh &amp; Balochistan — 10 digits</span></button></div><div class="tool-box"><h2>Check Your Gas Bill</h2><p>Select your company and enter your bill number. This checker only validates the length of the number and opens the official portal. It does not retrieve or display your bill itself. You will enter your details on the official website.</p>
+<ol class="steps"><li><span class="step-num">1</span>Pick your company</li><li><span class="step-num">2</span>Enter your bill number</li><li><span class="step-num">3</span>Open the official portal</li></ol>
 <form id="checkerForm"><label for="company">Gas company</label><select id="company" name="company"><option value="sngpl">SNGPL — Punjab, Khyber Pakhtunkhwa, Islamabad, Azad Jammu and Kashmir</option><option value="ssgc">SSGC — Sindh, Balochistan</option></select>
 <label for="billNumber">Bill number</label><input id="billNumber" name="billNumber" type="text" inputmode="numeric" placeholder="SNGPL: 11 digits / SSGC: 10 digits" autocomplete="off">
+<label class="remember"><input type="checkbox" id="rememberNumber"> Remember my number on this device</label>
 <p id="checkerMsg" role="alert"></p><button type="submit">Open Official Portal</button></form>
-<p><small>Hint: SNGPL numbers have 11 digits. SSGC numbers have 10 digits. Keep your printed bill beside you so you can copy the number carefully.</small></p></div></div></div>
+<p><small>Hint: SNGPL numbers have 11 digits. SSGC numbers have 10 digits. Keep your printed bill beside you so you can copy the number carefully.</small> <button type="button" class="forget-btn" id="forgetNumber" hidden>Forget saved number</button></p></div></div></div>
 <main class="wrap">
 <script>
 function setCompany(c){
@@ -38,6 +40,17 @@ document.getElementById('checkerForm').addEventListener('submit', function (e) {
   }
   msg.textContent = 'Number length looks correct. Opening the official portal — please enter your number again there to view your bill.';
   msg.style.color = '#0b6e4f';
+  try {
+    if (document.getElementById('rememberNumber').checked) {
+      localStorage.setItem('gasBillNumber', digits);
+      localStorage.setItem('gasBillCompany', company);
+      document.getElementById('forgetNumber').hidden = false;
+    } else {
+      localStorage.removeItem('gasBillNumber');
+      localStorage.removeItem('gasBillCompany');
+      document.getElementById('forgetNumber').hidden = true;
+    }
+  } catch (e) {}
   var url = company === 'sngpl' ? 'https://www.sngpl.com.pk' : 'https://www.ssgc.com.pk';
   window.open(url, '_blank', 'noopener');
 });
@@ -68,8 +81,89 @@ document.getElementById('billNumber').addEventListener('input', function () {
     msg.textContent = '';
   }
 });
+/* Remember my number: saved only in this browser, never sent anywhere */
+var rememberBox = document.getElementById('rememberNumber');
+var forgetBtn = document.getElementById('forgetNumber');
+var billInput = document.getElementById('billNumber');
+try {
+  var savedNum = localStorage.getItem('gasBillNumber');
+  var savedCo = localStorage.getItem('gasBillCompany');
+  if (savedNum) {
+    billInput.value = savedNum;
+    if (savedCo === 'sngpl' || savedCo === 'ssgc') { setCompany(savedCo); }
+    rememberBox.checked = true;
+    forgetBtn.hidden = false;
+    var sd = savedNum.replace(/\D/g, '');
+    var sm = document.getElementById('checkerMsg');
+    if (sd.length === 11 || sd.length === 10) {
+      sm.textContent = 'Saved number loaded. Press Open Official Portal to continue.';
+      sm.style.color = '#0b6e4f';
+    }
+  }
+} catch (e) {}
+forgetBtn.addEventListener('click', function () {
+  try { localStorage.removeItem('gasBillNumber'); localStorage.removeItem('gasBillCompany'); } catch (e) {}
+  billInput.value = '';
+  rememberBox.checked = false;
+  forgetBtn.hidden = true;
+  document.getElementById('checkerMsg').textContent = '';
+  billInput.focus();
+});
+/* City search: 31 city pages */
+var cities = [
+  {n:'Abbottabad', u:'abbottabad-gas-bill-check.html'},
+  {n:'Bahawalpur', u:'bahawalpur-gas-bill-check.html'},
+  {n:'Dadu', u:'dadu-gas-bill-check.html'},
+  {n:'Dera Ghazi Khan', u:'dera-ghazi-khan-gas-bill-check.html'},
+  {n:'Faisalabad', u:'faisalabad-gas-bill-check.html'},
+  {n:'Gujranwala', u:'gujranwala-gas-bill-check.html'},
+  {n:'Gujrat', u:'gujrat-gas-bill-check.html'},
+  {n:'Gwadar', u:'gwadar-gas-bill-check.html'},
+  {n:'Hyderabad', u:'hyderabad-gas-bill-check.html'},
+  {n:'Islamabad', u:'islamabad-gas-bill-check.html'},
+  {n:'Jacobabad', u:'jacobabad-gas-bill-check.html'},
+  {n:'Jhang', u:'jhang-gas-bill-check.html'},
+  {n:'Jhelum', u:'jhelum-gas-bill-check.html'},
+  {n:'Karachi', u:'karachi-gas-bill-check.html'},
+  {n:'Kohat', u:'kohat-gas-bill-check.html'},
+  {n:'Lahore', u:'lahore-gas-bill-check.html'},
+  {n:'Larkana', u:'larkana-gas-bill-check.html'},
+  {n:'Mardan', u:'mardan-gas-bill-check.html'},
+  {n:'Mirpurkhas', u:'mirpurkhas-gas-bill-check.html'},
+  {n:'Multan', u:'multan-gas-bill-check.html'},
+  {n:'Nawabshah', u:'nawabshah-gas-bill-check.html'},
+  {n:'Nowshera', u:'nowshera-gas-bill-check.html'},
+  {n:'Peshawar', u:'peshawar-gas-bill-check.html'},
+  {n:'Quetta', u:'quetta-gas-bill-check.html'},
+  {n:'Rawalpindi', u:'rawalpindi-gas-bill-check.html'},
+  {n:'Sahiwal', u:'sahiwal-gas-bill-check.html'},
+  {n:'Sargodha', u:'gas-bill-check-sargodha.html'},
+  {n:'Sialkot', u:'sialkot-gas-bill-check.html'},
+  {n:'Sukkur', u:'sukkur-gas-bill-check.html'},
+  {n:'Swabi', u:'swabi-gas-bill-check.html'},
+  {n:'Swat', u:'swat-gas-bill-check.html'}
+];
+var cityList = document.getElementById('cityList');
+var cityNoResult = document.getElementById('cityNoResult');
+function renderCities(q){
+  var query = (q || '').toLowerCase().trim();
+  var matches = cities.filter(function(c){ return c.n.toLowerCase().indexOf(query) !== -1; });
+  cityList.innerHTML = matches.map(function(c){
+    return '<a class="city-link" href="' + c.u + '">' + c.n + ' Gas Bill Check</a>';
+  }).join('');
+  cityNoResult.hidden = matches.length > 0;
+}
+renderCities('');
+document.getElementById('citySearch').addEventListener('input', function(){ renderCities(this.value); });
 </script>
-<section class="quick-cards"><a class="quick-card" href="sui-gas-bill-duplicate.html"><h3>Duplicate Bill</h3><p>Paper bill lost or late? Get your duplicate bill online in a few steps.</p></a><a class="quick-card" href="sui-gas-bill-payment-methods.html"><h3>Payment Methods</h3><p>Pay by JazzCash, Easypaisa, bank app or at the bank — and keep your proof.</p></a><a class="quick-card" href="sui-gas-bill-charges-explained.html"><h3>Tariff &amp; Charges</h3><p>What FPA, GIDC, GST and fixed charges mean on your gas bill, in plain words.</p></a></section>
+<section class="quick-cards"><a class="quick-card" href="sui-gas-bill-duplicate.html"><h3>Duplicate Bill</h3><p>Paper bill lost or late? Get your duplicate bill online in a few steps.</p></a><a class="quick-card" href="sui-gas-bill-payment-methods.html"><h3>Payment Methods</h3><p>Pay by JazzCash, Easypaisa, bank app or at the bank — and keep your proof.</p></a><a class="quick-card" href="sui-gas-bill-charges-explained.html"><h3>Tariff &amp; Charges</h3><p>What FPA, GIDC, GST and fixed charges mean on your gas bill, in plain words.</p></a><a class="quick-card" href="calculator.html"><h3>Bill Calculator</h3><p>Estimate your next bill from units or a meter reading before it arrives.</p></a></section>
+<section class="block"><h2>Where Is My Consumer Number?</h2><p>Your consumer number is printed on your paper gas bill, near the top, next to your name and address. Here is what it looks like:</p>
+<div class="sample-bill"><div class="sample-bill-head"><span>SNGPL — Sample Bill</span><span>Jan 2026</span></div><div class="sample-bill-row"><span>Customer Name</span><strong>Sample Customer</strong></div><div class="sample-bill-row highlight"><span>Consumer Number</span><strong>12345678901</strong><em>← Your number is here</em></div><div class="sample-bill-row"><span>Amount Due</span><strong>Rs 2,450</strong></div><div class="sample-bill-row"><span>Due Date</span><strong>15 Jan 2026</strong></div></div>
+<p><small>This is a sample bill with a fake number, only to show where the number appears. Use the number printed on your own bill.</small></p></section>
+<section class="block"><h2>Find Your City</h2><p>Type your city name to open its gas bill check page.</p>
+<input id="citySearch" type="text" placeholder="Type your city, for example Lahore" autocomplete="off">
+<div class="city-list" id="cityList"></div>
+<p id="cityNoResult" hidden>No city found. Try another spelling, or use the SNGPL / SSGC page above.</p></section>
 <section class="block"><h2>Which Company Supplies Your Gas?</h2><p>Pakistan has two main piped-gas suppliers, and the right portal depends on where you live. Choosing the wrong company is the most common reason a bill search fails, so start here before you type anything.</p>
 <div class="company-cards"><div class="company-card"><h3>SNGPL</h3><p>Sui Northern Gas Pipelines Limited serves Punjab, Khyber Pakhtunkhwa, Islamabad and Azad Jammu and Kashmir. Its bill number, often called the Consumer Number or Account ID, has 11 digits.</p><p><a href="sngpl-bill.html">SNGPL bill check online</a></p></div>
 <div class="company-card"><h3>SSGC</h3><p>Sui Southern Gas Company serves Sindh and Balochistan. Its bill number, often called the Customer Number, has 10 digits.</p><p><a href="ssgc-bill.html">SSGC bill check online</a></p></div></div>
