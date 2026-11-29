@@ -93,6 +93,9 @@ body{top:0!important}
 .company-btn span{display:block;font-size:.9rem;font-weight:400;opacity:.92;margin-top:4px}
 .company-btn.ssgc{background:var(--green)}
 .company-btn.ssgc:hover{background:#095c42}
+.company-btn.selected{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--blue-dark)}
+.company-btn.selected::after{content:"✓ Selected";display:block;font-size:.85rem;font-weight:800;margin-top:6px}
+#checkerMsg{font-weight:700;min-height:1.5em;margin:10px 0 0}
 .quick-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
 .quick-card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(18,58,143,.08);color:var(--ink)}
 .quick-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(18,58,143,.14);text-decoration:none}
