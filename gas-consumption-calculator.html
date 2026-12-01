@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gas Consumption Calculator (2026)</title>
+<meta name="description" content="Use this gas consumption calculator to estimate your monthly gas use and bill from your stove, geyser and heater hours. Results are estimates only — always confirm on your official bill.">
+<link rel="canonical" href="https://muqaddas-sheikh.github.io/gas-bill-check/gas-consumption-calculator.html">
+<meta property="og:title" content="Gas Consumption Calculator (2026)">
+<meta property="og:description" content="Use this gas consumption calculator to estimate your monthly gas use and bill from your stove, geyser and heater hours. Results are estimates only — always confirm on your official bill.">
+<meta property="og:type" content="article">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="styles.css"></head><body>
+<header class="site-header"><div class="wrap"><a class="logo" href="index.html">Gas<span>Bill</span>Check</a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">&#9776;</button><nav class="nav" id="main-nav"><a href="index.html">Home</a><a href="calculator.html">Calculator</a><a href="sngpl-bill.html">SNGPL Bill</a><a href="ssgc-bill.html">SSGC Bill</a><a href="guides.html">Guides</a></nav></div></header>
+<div class="lang-bar"><div class="wrap"><span class="lang-label">Read in Urdu / اردو میں پڑھیں:</span><div id="google_translate_element"></div></div></div>
+<div class="hero"><div class="wrap"><h1>Gas Consumption Calculator</h1><p>A gas consumption calculator works the other way round from a bill calculator: instead of starting from a meter reading, it starts from the appliances in your home. Enter how many hours a day you use the stove, the geyser and the room heater, and the tool estimates your monthly gas use and a rough bill. The result is an estimate only — always confirm the final amount on your official bill.</p></div></div>
+<main class="wrap">
+<section class="tool-box"><h2>Estimate Your Monthly Gas Use</h2><p><strong>Estimate only.</strong> Tell the tool how many hours a day you use each appliance. It works out your monthly gas use and a rough bill using the tariff rates given below. The appliance rates are typical values, not official figures — your own appliances may use more or less.</p>
+<form id="consForm"><label for="stove">Gas stove (cooking) — hours per day</label><input id="stove" type="number" min="0" max="24" step="any" placeholder="Example: 3">
+<label for="geyser">Gas geyser (water heating) — hours per day</label><input id="geyser" type="number" min="0" max="24" step="any" placeholder="Example: 2">
+<label for="heater">Room heater — hours per day</label><input id="heater" type="number" min="0" max="24" step="any" placeholder="Example: 0">
+<label for="category">Consumer category</label><select id="category"><option value="unknown">Not sure / prefer not to say</option><option value="protected">Protected consumer</option><option value="nonprotected">Non-protected consumer</option></select>
+<button type="submit">Calculate Estimate</button></form>
+<p id="consResult" role="status"></p><p><small>Typical hourly use in this tool: gas stove 0.0015 HM³ per hour, gas geyser 0.008 HM³ per hour, room heater 0.004 HM³ per hour. These are typical values for a standard household appliance. Check the rating plate on your own appliance if you can — a larger geyser or heater uses more. See the <a href="sui-gas-tariff.html">sui gas tariff</a> page for the official slab rates.</small></p></section>
+<script>
+document.getElementById('consForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var stove = parseFloat(document.getElementById('stove').value) || 0;
+  var geyser = parseFloat(document.getElementById('geyser').value) || 0;
+  var heater = parseFloat(document.getElementById('heater').value) || 0;
+  var cat = document.getElementById('category').value;
+  var out = document.getElementById('consResult');
+  if (stove < 0 || geyser < 0 || heater < 0) { out.textContent = 'Please enter 0 or more hours for each appliance.'; return; }
+  if (stove > 24 || geyser > 24 || heater > 24) { out.textContent = 'Hours per day cannot be more than 24.'; return; }
+  if (stove === 0 && geyser === 0 && heater === 0) { out.textContent = 'Enter at least one appliance and its hours per day, then calculate again.'; return; }
+  var RATES = { stove: 0.0015, geyser: 0.008, heater: 0.004 };
+  var daily = stove * RATES.stove + geyser * RATES.geyser + heater * RATES.heater;
+  var monthly = daily * 30;
+  var mmbtu = monthly * 3.6;
+  function bill(isProtected) {
+    var rate = isProtected ? 200 : 500;
+    var energy = mmbtu * rate;
+    var fixed = isProtected ? 600 : (monthly <= 1.5 ? 1500 : 3000);
+    var rent = 40;
+    var sub = energy + fixed + rent;
+    var gst = sub * 0.18;
+    return { rate: rate, energy: energy, fixed: fixed, rent: rent, sub: sub, gst: gst, total: sub + gst };
+  }
+  function fmt(n) { return 'Rs ' + n.toFixed(2); }
+  var steps = 'Monthly use: ' + monthly.toFixed(3) + ' HM3 (' + mmbtu.toFixed(2) + ' MMBTU at 1 HM3 = 3.6 MMBTU). ';
+  function line(label, b) {
+    return label + ': energy ' + fmt(b.energy) + ' (' + mmbtu.toFixed(2) + ' MMBTU x Rs ' + b.rate + ') + fixed charges ' + fmt(b.fixed) + ' + meter rent ' + fmt(b.rent) + ' = ' + fmt(b.sub) + '; GST 18% = ' + fmt(b.gst) + '; estimated total ' + fmt(b.total) + '.';
+  }
+  var text;
+  if (cat === 'protected') { text = steps + line('Protected consumer', bill(true)); }
+  else if (cat === 'nonprotected') { text = steps + line('Non-protected consumer', bill(false)); }
+  else { text = steps + line('Protected consumer', bill(true)) + ' ' + line('Non-protected consumer', bill(false)); }
+  out.textContent = text + ' This is an estimate only, worked out at the lowest slab rate — the official bill may apply higher slab rates for higher usage, so always confirm the final amount on your official bill.';
+});
+</script>
+<section class="block"><h2>How to Use This Calculator</h2><p>Using the tool takes less than a minute. First, enter how many hours a day you use each appliance — enter 0 for any appliance you do not use. Second, pick your consumer category if you know it from your bill; if you are not sure, leave it as it is and the tool will show both figures. Third, press Calculate Estimate and read the steps in the result, which show the monthly use, the energy charge, the fixed charges, the meter rent and the tax, one by one.</p></section>
+<section class="block"><h2>How the Estimate Is Worked Out</h2><p>The calculation follows five steps. First, the hours for each appliance are multiplied by its typical hourly use, giving the gas used in one day, in HM³. Second, the daily figure is multiplied by 30 days, giving the monthly use in HM³. Third, the monthly HM³ is multiplied by 3.6 to get MMBTU, the unit the tariff uses. Fourth, the MMBTU figure is multiplied by the slab rate to get the energy charge. Fifth, the fixed charges and the meter rent are added, and GST of 18% is applied to that subtotal to give the estimated total.</p><p>The rates used are from the tariff notified by OGRA on 29 June 2025, effective 1 July 2025. The energy charge uses the lowest slab rate in each range: Rs 200 per MMBTU for a protected consumer and Rs 500 per MMBTU for a non-protected consumer. Fixed charges are Rs 600 for a protected consumer, and Rs 1,500 for a non-protected consumer using up to 1.5 HM³, or Rs 3,000 above 1.5 HM³. Meter rent is Rs 40. Because the lowest slab rate is used, this is a "from" estimate — the official bill can be higher when usage pushes into higher slabs.</p></section>
+<section class="block"><h2>Typical Values — Read This First</h2><p>The hourly figures in this tool are typical values for a standard household appliance, not official figures: a gas stove at 0.0015 HM³ per hour, a gas geyser at 0.008 HM³ per hour, and a room heater at 0.004 HM³ per hour. Your own appliances may use more or less. A larger geyser or heater uses more gas, and an old burner can waste gas without giving more heat. If you can, check the rating plate on the appliance — it usually shows the gas consumption per hour.</p><p>Season matters too. In winter, the geyser and the room heater run far longer than in summer, so the same household can use two or three times as much gas in a cold month. Try the calculator with your summer hours and again with your winter hours to see how much the estimate moves.</p></section>
+<section class="block"><h2>Estimate vs the Official Bill</h2><p>An estimate is a planning figure, not the amount to pay. The official bill applies its own slabs by usage, and it can also include arrears, adjustments from earlier periods, or a previous overpayment — none of which this tool can know. That is why the result is labelled an estimate at every step, and why you should always confirm the final amount on the official bill.</p><p>If you already know your meter reading, the <a href="calculator.html">gas bill calculator</a> gives a second estimate from units instead of appliances — the two together give a useful range. For the official slab rates behind the calculation, see the <a href="sui-gas-tariff.html">sui gas tariff</a> page, and for the charges printed on a bill, the guide on <a href="sui-gas-bill-charges-explained.html">tariff and charges explained</a>.</p></section>
+<section class="block"><h2>Useful Tools on This Site</h2><p>Links to <a href="index.html">home gas bill checker</a>, <a href="calculator.html">gas bill calculator</a>, <a href="sui-gas-tariff.html">sui gas tariff</a> and <a href="sngpl-bill.html">SNGPL bill check online</a>.</p>
+<p class="callout">Important: the checker on this site validates the length of the number you enter and opens the official SNGPL or SSGC portal. It does not retrieve or display your bill itself. Calculator figures are estimates only, not officially verified billing, so always confirm the final amount on your official bill.</p></section><section class="block related"><h2>Related guides</h2><ul><li><a href="calculator.html">Gas bill calculator</a></li><li><a href="sui-gas-tariff.html">Sui gas tariff</a></li><li><a href="why-is-my-gas-bill-so-high.html">Why is my gas bill so high?</a></li></ul></section></main>
+<footer><div class="wrap"><p><a href="index.html">Home</a> | <a href="calculator.html">Calculator</a> | <a href="sngpl-bill.html">SNGPL</a> | <a href="ssgc-bill.html">SSGC</a> | <a href="guides.html">Guides</a> | <a href="about.html">About</a> | <a href="contact.html">Contact</a> | <a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-and-conditions.html">Terms &amp; Conditions</a> | <a href="disclaimer.html">Disclaimer</a> | <a href="dmca.html">DMCA</a></p><p>This is an independent consumer guide. Bills are issued by SNGPL and SSGC. We are not affiliated with either company or the government. Always confirm amounts and dates on your official bill.</p></div></footer><script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelector(".menu-toggle"),n=document.getElementById("main-nav");if(!b||!n)return;b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Close menu":"Open menu");});});</script><script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'ur,en', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, autoDisplay: false}, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body></html>
