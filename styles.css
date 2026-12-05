@@ -59,6 +59,11 @@ tr:last-child td{border-bottom:none}
 footer,footer.site-footer{background:var(--blue-dark);color:#cfe0ff;margin-top:44px;padding:28px 0 34px;font-size:.92rem}
 footer a,footer.site-footer a{color:#fff}
 footer p,footer.site-footer p{color:#cfe0ff}
+/* Independence notice (added for Hostinger safety-review evidence) */
+p.independence-notice{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 16px;font-size:.9rem;color:var(--ink);margin:0 0 14px;max-width:760px}
+.hero p.independence-notice{color:var(--ink)}
+footer p.independence-notice{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-left:5px solid #8fc1ff;color:#eaf1ff;font-size:.88rem;margin-bottom:12px}
+
 /* Mobile: hamburger menu + full-width tap targets + scrollable tables */
 @media(max-width:768px){
   body{font-size:16px}
